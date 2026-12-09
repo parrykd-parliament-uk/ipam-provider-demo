@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "kind": "pool",
+  "pool_id": "platform-v6",
+  "incarnation": "61c59feae31490a421ac6793fe35683a",
+  "family": 6,
+  "cidrs": [
+    "fd00::/48"
+  ],
+  "parent": null,
+  "description": "Private IPv6 space (ULA)",
+  "labels": {
+    "owner": "platform"
+  },
+  "strategy": "best-fit"
+}

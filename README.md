@@ -5,21 +5,22 @@ This demo uses the [appvia/ipam](https://registry.terraform.io/providers/appvia/
 - a **local Terraform backend**: state is written to `terraform.tfstate` in this folder;
 - a **local IPAM store**: pool and reservation documents are JSON files under `ipam-store/`.
 
-It models the `10.0.0.0/8` private range as a platform pool. The demo:
+It models the `10.0.0.0/8` private range as a platform pool, and the `fd00::/48` private IPv6 range (ULA) as a separate IPv6 platform pool, since a pool holds one address family. The demo:
 
 1. reserves ranges that must never be handed out (`legacy`, `shared-services`, `future`);
 2. carves child pools (`uks`, `ukw`) at explicit CIDRs, and `uks-dev` and `uks-prod` as the next free `/20` from `uks`;
-3. requests allocations from those pools with `prefix_length`, and reads them back with data sources.
+3. carves an IPv6 child pool (`uks-v6`) as the next free `/52` from the IPv6 platform pool;
+4. requests allocations from those pools with `prefix_length`, and reads them back with data sources.
 
 ## What gets deployed
 
-A single `terraform apply` creates 14 managed resources and 2 data sources, with no cloud resources involved.
+A single `terraform apply` creates 17 managed resources and 2 data sources, with no cloud resources involved.
 
 | Kind | Count | Items |
 | --- | --- | --- |
-| `ipam_pool` | 5 | `platform` (`10.0.0.0/8`, root), `uks` (`10.1.0.0/16`), `ukw` (`10.2.0.0/16`), `uks-dev` and `uks-prod` (next free `/20` from `uks`) |
+| `ipam_pool` | 7 | `platform` (`10.0.0.0/8`, root), `uks` (`10.1.0.0/16`), `ukw` (`10.2.0.0/16`), `uks-dev` and `uks-prod` (next free `/20` from `uks`), `platform-v6` (`fd00::/48`, IPv6 root), `uks-v6` (next free `/52` from `platform-v6`) |
 | `ipam_allocation` (reservations) | 3 | `legacy` `10.0.0.0/16`, `shared-services` `10.100.0.0/16`, `future` `10.255.0.0/16`, all held in `platform` |
-| `ipam_allocation` (requests) | 6 | `uks_dev_vnet` and `uks_prod_vnet` (`/24`), three `uks_prod_subnet` (`/26`), `ukw_vnet` (`/22`) |
+| `ipam_allocation` (requests) | 7 | `uks_dev_vnet` and `uks_prod_vnet` (`/24`), three `uks_prod_subnet` (`/26`), `ukw_vnet` (`/22`), `uks_v6_subnet` (`/64`) |
 | `data.ipam_pool` | 1 | Reads `platform` and its allocations back |
 | `data.ipam_allocation` | 1 | Reads `uks_dev_vnet` back by pool and ID |
 
@@ -42,6 +43,8 @@ A pool is a named range that the provider tracks. Pools form a tree, and each ch
 - **`ipam_pool.platform`** is the root. It has no parent, and it owns `10.0.0.0/8` through `cidrs`.
 - **`ipam_pool.uks` and `ipam_pool.ukw`** are children with an explicit `cidr`. The provider takes exactly that range from the parent, so `10.1.0.0/16` and `10.2.0.0/16` are fixed in the configuration.
 - **`ipam_pool.uks_env`** creates `uks-dev` and `uks-prod` with `for_each` over a set of two environments. Each one sets `prefix_length = 20`, which means "the next free `/20` in `uks`". The provider picks the block at apply time, so the CIDR isn't written in the configuration.
+- **`ipam_pool.platform_v6`** is the IPv6 root, with `cidrs = ["fd00::/48"]`. It's a separate root because a pool holds one address family, and `family` is set by the provider from its CIDRs.
+- **`ipam_pool.uks_v6`** is an IPv6 child with `prefix_length = 52`, so the provider picks the next free `/52` from `platform-v6`. It uses the same `replace_triggered_by` as the IPv4 children.
 - **`strategy = "best-fit"`** controls how the provider picks that free block. `best-fit` takes the smallest free block that fits, and breaks ties by lowest address, so large blocks stay whole for large requests. The other option is `lowest`, which takes the lowest free address. `best-fit` is the default for new pools, and the code sets it explicitly for clarity.
 - **`labels`** is metadata stored with the pool. It doesn't change how allocation works.
 - **`lifecycle { replace_triggered_by = [...] }`** handles parent changes. The provider replaces a pool when its `cidrs`, `parent_pool`, `prefix_length` or `cidr` change, and it refuses to delete a pool that still has children. Adding `replace_triggered_by` on each child means a parent replacement also replaces its children, and Terraform destroys them in the right order.
@@ -58,6 +61,7 @@ Requests use `prefix_length` rather than `cidr`. The provider returns the next f
 - **`uks_prod_vnet`** asks `uks-prod` for a `/24`, and returns `10.1.16.0/24`.
 - **`uks_prod_subnet`** uses `count = 3` to make three separate `/26` requests from `uks-prod`. Each one gets the next free block. `count.index` only numbers the descriptions.
 - **`ukw_vnet`** asks `ukw` for a `/22`, and returns `10.2.0.0/22`.
+- **`uks_v6_subnet`** asks `uks-v6` for a `/64`, the standard IPv6 subnet size. The provider returns the first free `/64` in that pool.
 
 ### Data sources (`data.tf`)
 
@@ -115,6 +119,7 @@ Expected allocations for this configuration:
 | `uks_prod_vnet` (`/24`) | `uks-prod` | `10.1.16.0/24` |
 | `uks_prod_subnet[0..2]` (`/26`) | `uks-prod` | `10.1.17.0/26`, `10.1.17.64/26`, `10.1.17.128/26` |
 | `ukw_vnet` (`/22`) | `ukw` | `10.2.0.0/22` |
+| `uks_v6_subnet` (`/64`) | `uks-v6` | `fd00::/64` |
 
 `platform_allocations` lists the reservations and child-pool carve-outs (`pool:<child>:<incarnation>`) held in the platform pool.
 

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "reservations",
+  "pool_id": "platform-v6",
+  "incarnation": "61c59feae31490a421ac6793fe35683a",
+  "allocations": {
+    "pool:uks-v6:53333951c314d217688bccd2110ad697": {
+      "request": {
+        "kind": "next",
+        "prefix_length": 52
+      },
+      "cidr": "fd00::/52",
+      "description": "",
+      "labels": {
+        "region": "uks"
+      },
+      "created_at": "2026-12-09T16:26:12.0537009Z"
+    }
+  }
+}
