@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "kind": "pool",
+  "pool_id": "uks-prod",
+  "incarnation": "8fb9a5c3fad3b667730cccfd69953ece",
+  "family": 4,
+  "cidrs": [
+    "10.1.16.0/20"
+  ],
+  "parent": {
+    "pool_id": "uks",
+    "allocation_id": "pool:uks-prod:8fb9a5c3fad3b667730cccfd69953ece"
+  },
+  "description": "",
+  "labels": {
+    "environment": "prod"
+  },
+  "strategy": "best-fit"
+}

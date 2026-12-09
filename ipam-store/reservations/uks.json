@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "reservations",
+  "pool_id": "uks",
+  "incarnation": "2aad21bdb5a0dc48ef3b06d6f5a92e22",
+  "allocations": {
+    "pool:uks-dev:694ce29f20129457e979e07cc3a841b0": {
+      "request": {
+        "kind": "next",
+        "prefix_length": 20
+      },
+      "cidr": "10.1.0.0/20",
+      "description": "",
+      "labels": {
+        "environment": "dev"
+      },
+      "created_at": "2026-12-09T13:23:56.9903988Z"
+    },
+    "pool:uks-prod:8fb9a5c3fad3b667730cccfd69953ece": {
+      "request": {
+        "kind": "next",
+        "prefix_length": 20
+      },
+      "cidr": "10.1.16.0/20",
+      "description": "",
+      "labels": {
+        "environment": "prod"
+      },
+      "created_at": "2026-12-09T13:23:57.0169644Z"
+    }
+  }
+}

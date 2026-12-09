@@ -134,3 +134,4 @@ Remove-Item -Recurse -Force ipam-store, terraform.tfstate, terraform.tfstate.bac
 - The `local` store is for development and single-host use only. Don't point it at a network share.
 - Configuring the provider makes no store calls; the first read or write creates `ipam-store/`.
 - Each `ipam_pool` and `ipam_allocation` ID is stored in Terraform state. Don't edit the JSON documents by hand; use Terraform or the `ipam` CLI.
+- `ipam-store/` and `terraform.tfstate` are committed so the demo can be shown without an apply. Run `terraform plan` to confirm they still match the configuration.

@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "kind": "pool",
+  "pool_id": "ukw",
+  "incarnation": "04cb7ef5a839aa0876aa48d54f39ef39",
+  "family": 4,
+  "cidrs": [
+    "10.2.0.0/16"
+  ],
+  "parent": {
+    "pool_id": "platform",
+    "allocation_id": "pool:ukw:04cb7ef5a839aa0876aa48d54f39ef39"
+  },
+  "description": "",
+  "labels": {},
+  "strategy": "best-fit"
+}

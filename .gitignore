@@ -1,5 +1,4 @@
 .terraform/
-*.tfstate
-*.tfstate.*
-ipam-store/
+*.tfstate.backup
+ipam-store/.lock
 crash.log

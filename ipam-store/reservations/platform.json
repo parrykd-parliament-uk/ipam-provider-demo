@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "reservations",
+  "pool_id": "platform",
+  "incarnation": "fef234d0a9f311281a5065937de9eb32",
+  "allocations": {
+    "01a25af9-98ea-7aa1-9f32-920b33101acd": {
+      "request": {
+        "kind": "explicit",
+        "cidr": "10.0.0.0/16"
+      },
+      "cidr": "10.0.0.0/16",
+      "description": "Legacy estate, not for allocation",
+      "labels": {
+        "kind": "reservation"
+      },
+      "created_at": "2026-12-09T13:23:56.7830206Z"
+    },
+    "01a25af9-98eb-7397-a299-884cd25be4ca": {
+      "request": {
+        "kind": "explicit",
+        "cidr": "10.255.0.0/16"
+      },
+      "cidr": "10.255.0.0/16",
+      "description": "Held for future regions",
+      "labels": {
+        "kind": "reservation"
+      },
+      "created_at": "2026-12-09T13:23:56.810142Z"
+    },
+    "01a25af9-98ec-7501-bd48-596158662978": {
+      "request": {
+        "kind": "explicit",
+        "cidr": "10.100.0.0/16"
+      },
+      "cidr": "10.100.0.0/16",
+      "description": "Shared services, managed outside IPAM",
+      "labels": {
+        "kind": "reservation"
+      },
+      "created_at": "2026-12-09T13:23:56.8321178Z"
+    },
+    "pool:uks:2aad21bdb5a0dc48ef3b06d6f5a92e22": {
+      "request": {
+        "kind": "explicit",
+        "cidr": "10.1.0.0/16"
+      },
+      "cidr": "10.1.0.0/16",
+      "description": "",
+      "labels": {},
+      "created_at": "2026-12-09T13:23:56.8946876Z"
+    },
+    "pool:ukw:04cb7ef5a839aa0876aa48d54f39ef39": {
+      "request": {
+        "kind": "explicit",
+        "cidr": "10.2.0.0/16"
+      },
+      "cidr": "10.2.0.0/16",
+      "description": "",
+      "labels": {},
+      "created_at": "2026-12-09T13:23:56.8594354Z"
+    }
+  }
+}
