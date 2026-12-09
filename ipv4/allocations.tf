@@ -52,13 +52,6 @@ resource "ipam_allocation" "uks_prod_subnet" {
   description   = "UK South prod subnet ${count.index}"
 }
 
-# A /64 subnet from the IPv6 child pool. /64 is the standard IPv6 subnet size.
-resource "ipam_allocation" "uks_v6_subnet" {
-  pool          = ipam_pool.uks_v6.id
-  prefix_length = 64
-  description   = "UK South IPv6 subnet"
-}
-
 # A /22 from the ukw child pool.
 resource "ipam_allocation" "ukw_vnet" {
   pool          = ipam_pool.ukw.id

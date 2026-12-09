@@ -2,14 +2,14 @@
   "schema_version": 2,
   "kind": "pool",
   "pool_id": "uks-v6",
-  "incarnation": "53333951c314d217688bccd2110ad697",
+  "incarnation": "318a7fbef5093d4d37ed50ca56c097d7",
   "family": 6,
   "cidrs": [
     "fd00::/52"
   ],
   "parent": {
     "pool_id": "platform-v6",
-    "allocation_id": "pool:uks-v6:53333951c314d217688bccd2110ad697"
+    "allocation_id": "pool:uks-v6:318a7fbef5093d4d37ed50ca56c097d7"
   },
   "description": "",
   "labels": {

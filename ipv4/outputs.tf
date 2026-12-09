@@ -5,8 +5,6 @@ output "pool_cidrs" {
     { (ipam_pool.platform.id) = ipam_pool.platform.cidrs },
     { (ipam_pool.uks.id) = ipam_pool.uks.cidrs },
     { (ipam_pool.ukw.id) = ipam_pool.ukw.cidrs },
-    { (ipam_pool.platform_v6.id) = ipam_pool.platform_v6.cidrs },
-    { (ipam_pool.uks_v6.id) = ipam_pool.uks_v6.cidrs },
     { for key, pool in ipam_pool.uks_env : pool.id => pool.cidrs },
   )
 }
@@ -23,7 +21,6 @@ output "allocated_cidrs" {
     uks_prod_vnet   = ipam_allocation.uks_prod_vnet.cidr
     uks_prod_subnet = [for subnet in ipam_allocation.uks_prod_subnet : subnet.cidr]
     ukw_vnet        = ipam_allocation.ukw_vnet.cidr
-    uks_v6_subnet   = ipam_allocation.uks_v6_subnet.cidr
   }
 }
 

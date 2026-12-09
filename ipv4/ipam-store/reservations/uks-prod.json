@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "reservations",
+  "pool_id": "uks-prod",
+  "incarnation": "17ccce6f686409c62a61ef5de59a487d",
+  "allocations": {
+    "01a25ba9-ad47-783e-b60a-69803910d886": {
+      "request": {
+        "kind": "next",
+        "prefix_length": 26
+      },
+      "cidr": "10.1.0.0/26",
+      "description": "UK South prod subnet 2",
+      "labels": {},
+      "created_at": "2026-12-09T16:36:16.3392722Z"
+    },
+    "01a25ba9-ad47-783f-b44c-3f574a4f37dd": {
+      "request": {
+        "kind": "next",
+        "prefix_length": 26
+      },
+      "cidr": "10.1.0.64/26",
+      "description": "UK South prod subnet 1",
+      "labels": {},
+      "created_at": "2026-12-09T16:36:16.5045941Z"
+    },
+    "01a25ba9-ad48-7933-9cff-c54e2af9b046": {
+      "request": {
+        "kind": "next",
+        "prefix_length": 26
+      },
+      "cidr": "10.1.0.128/26",
+      "description": "UK South prod subnet 0",
+      "labels": {},
+      "created_at": "2026-12-09T16:36:16.556947Z"
+    },
+    "01a25ba9-ad48-7934-99e7-7fd4f8213fc0": {
+      "request": {
+        "kind": "next",
+        "prefix_length": 24
+      },
+      "cidr": "10.1.1.0/24",
+      "description": "UK South prod application VNet",
+      "labels": {
+        "team": "app-prod"
+      },
+      "created_at": "2026-12-09T16:36:16.5935728Z"
+    }
+  }
+}

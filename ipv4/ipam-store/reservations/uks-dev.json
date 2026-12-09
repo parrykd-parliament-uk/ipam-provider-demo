@@ -2,19 +2,19 @@
   "schema_version": 1,
   "kind": "reservations",
   "pool_id": "uks-dev",
-  "incarnation": "694ce29f20129457e979e07cc3a841b0",
+  "incarnation": "e1642afa580c12d209cf9e4f64ef8a57",
   "allocations": {
-    "01a25af9-99fa-7049-8d96-29bcb2c59cb7": {
+    "01a25ba9-ad5b-7e9f-925d-1dee10f52d77": {
       "request": {
         "kind": "next",
         "prefix_length": 24
       },
-      "cidr": "10.1.0.0/24",
+      "cidr": "10.1.16.0/24",
       "description": "UK South dev application VNet",
       "labels": {
         "team": "app-dev"
       },
-      "created_at": "2026-12-09T13:23:57.0594584Z"
+      "created_at": "2026-12-09T16:36:16.4798065Z"
     }
   }
 }

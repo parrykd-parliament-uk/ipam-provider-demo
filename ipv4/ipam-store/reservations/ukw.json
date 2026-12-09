@@ -2,9 +2,9 @@
   "schema_version": 1,
   "kind": "reservations",
   "pool_id": "ukw",
-  "incarnation": "04cb7ef5a839aa0876aa48d54f39ef39",
+  "incarnation": "0b85ae8a18da074f6e3c5ff1c86f7fa6",
   "allocations": {
-    "01a25af9-9994-709b-9317-26a29ed767af": {
+    "01a25ba9-acca-7c70-b418-832d36f536a2": {
       "request": {
         "kind": "next",
         "prefix_length": 22
@@ -12,7 +12,7 @@
       "cidr": "10.2.0.0/22",
       "description": "UK West application VNet",
       "labels": {},
-      "created_at": "2026-12-09T13:23:56.9613406Z"
+      "created_at": "2026-12-09T16:36:16.2134094Z"
     }
   }
 }

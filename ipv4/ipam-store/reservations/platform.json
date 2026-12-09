@@ -2,9 +2,9 @@
   "schema_version": 1,
   "kind": "reservations",
   "pool_id": "platform",
-  "incarnation": "fef234d0a9f311281a5065937de9eb32",
+  "incarnation": "18e12f6e7ede342b38f6883c078695b5",
   "allocations": {
-    "01a25af9-98ea-7aa1-9f32-920b33101acd": {
+    "01a25ba9-ac1e-74e1-aa2f-8f94213b2fa7": {
       "request": {
         "kind": "explicit",
         "cidr": "10.0.0.0/16"
@@ -14,9 +14,9 @@
       "labels": {
         "kind": "reservation"
       },
-      "created_at": "2026-12-09T13:23:56.7830206Z"
+      "created_at": "2026-12-09T16:36:16.0357502Z"
     },
-    "01a25af9-98eb-7397-a299-884cd25be4ca": {
+    "01a25ba9-ac1e-7d9d-9edb-3a191be73345": {
       "request": {
         "kind": "explicit",
         "cidr": "10.255.0.0/16"
@@ -26,9 +26,9 @@
       "labels": {
         "kind": "reservation"
       },
-      "created_at": "2026-12-09T13:23:56.810142Z"
+      "created_at": "2026-12-09T16:36:16.0673353Z"
     },
-    "01a25af9-98ec-7501-bd48-596158662978": {
+    "01a25ba9-ac1e-7d9e-8a68-04a91149e10c": {
       "request": {
         "kind": "explicit",
         "cidr": "10.100.0.0/16"
@@ -38,9 +38,9 @@
       "labels": {
         "kind": "reservation"
       },
-      "created_at": "2026-12-09T13:23:56.8321178Z"
+      "created_at": "2026-12-09T16:36:16.0932549Z"
     },
-    "pool:uks:2aad21bdb5a0dc48ef3b06d6f5a92e22": {
+    "pool:uks:90470f133f6758c8b2d71d0eb58dc63f": {
       "request": {
         "kind": "explicit",
         "cidr": "10.1.0.0/16"
@@ -48,9 +48,9 @@
       "cidr": "10.1.0.0/16",
       "description": "",
       "labels": {},
-      "created_at": "2026-12-09T13:23:56.8946876Z"
+      "created_at": "2026-12-09T16:36:16.1481586Z"
     },
-    "pool:ukw:04cb7ef5a839aa0876aa48d54f39ef39": {
+    "pool:ukw:0b85ae8a18da074f6e3c5ff1c86f7fa6": {
       "request": {
         "kind": "explicit",
         "cidr": "10.2.0.0/16"
@@ -58,7 +58,7 @@
       "cidr": "10.2.0.0/16",
       "description": "",
       "labels": {},
-      "created_at": "2026-12-09T13:23:56.8594354Z"
+      "created_at": "2026-12-09T16:36:16.1209752Z"
     }
   }
 }

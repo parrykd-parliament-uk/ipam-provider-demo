@@ -2,9 +2,9 @@
   "schema_version": 1,
   "kind": "reservations",
   "pool_id": "uks-v6",
-  "incarnation": "53333951c314d217688bccd2110ad697",
+  "incarnation": "318a7fbef5093d4d37ed50ca56c097d7",
   "allocations": {
-    "01a25ba0-7563-799e-862e-231e13753470": {
+    "01a25ba9-c36d-7e18-bed2-8802c7eed034": {
       "request": {
         "kind": "next",
         "prefix_length": 64
@@ -12,7 +12,7 @@
       "cidr": "fd00::/64",
       "description": "UK South IPv6 subnet",
       "labels": {},
-      "created_at": "2026-12-09T16:26:12.2075467Z"
+      "created_at": "2026-12-09T16:36:22.0087481Z"
     }
   }
 }
